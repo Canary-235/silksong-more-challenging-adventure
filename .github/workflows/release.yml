@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "release-assets/更具挑战性的冒险-v1.1.0.zip#更具挑战性的冒险-v1.1.0.zip" \
+            --title "更具挑战性的冒险 ${GITHUB_REF_NAME}" \
+            --notes-file RELEASE_NOTES.md
